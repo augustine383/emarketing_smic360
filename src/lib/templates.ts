@@ -95,6 +95,15 @@ const XMAS_ASSET = `${XMAS_HOSTED_PAGE}assets/`;
 // visually distinct from the email-platform variant (in the grid and in the email canvas).
 const XMAS_FESTIVE_BG = "https://res.cloudinary.com/dwsl2ktt2/image/upload/w_640,q_75,f_jpg/v1797824025/Festive_Portrait_Christmas_Pattern_et862n.png";
 
+// Executive portfolio (https://christie-porfolio.vercel.app/) assets and palette.
+const PORTFOLIO_URL = "https://christie-porfolio.vercel.app/";
+const PORTFOLIO_HERO_IMG = "https://res.cloudinary.com/dwsl2ktt2/image/upload/w_1200,q_82,f_jpg/v1781182454/hero_image_christiana_x6uiuj.png";
+const PORTFOLIO_PORTRAIT_IMG = "https://res.cloudinary.com/dwsl2ktt2/image/upload/c_crop,w_760,h_821,x_0,y_0/w_400,h_432,q_82,f_jpg/v1781390574/1781390096350-019ec31f-2e91-7e91-aee6-06b8e0a27896_difmdk.png";
+// Navy/gold diamond-star pattern for the portfolio card frame (inline SVG, no external asset needed).
+const PORTFOLIO_PREVIEW_BG = `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' width='460' height='460' viewBox='0 0 460 460'><rect width='460' height='460' fill='#0B1F3A'/><g fill='none' stroke='#C8A14A' stroke-opacity='.16' stroke-width='1'><path d='M0 115h460M0 345h460M115 0v460M345 0v460'/><path d='M230 0v460M0 230h460' stroke-opacity='.08'/></g><g fill='#C8A14A' fill-opacity='.55'><circle cx='115' cy='115' r='2'/><circle cx='345' cy='115' r='2'/><circle cx='115' cy='345' r='2'/><circle cx='345' cy='345' r='2'/></g><g fill='#D8B56A' fill-opacity='.5'><path d='M230 86l4 13 13 4-13 4-4 13-4-13-13-4 13-4z'/><path d='M230 316l4 13 13 4-13 4-4 13-4-13-13-4 13-4z'/></g></svg>`
+)}`;
+
 const CHRISTMAS_FIELD_GROUPS: TemplateFieldGroup[] = [
   { name: 'Hero', fields: [
     { key: 'headline', label: 'Headline', type: 'text', placeholder: 'CELEBRATING A YEAR<br>OF GREAT PARTNERSHIPS' },
@@ -117,6 +126,50 @@ const CHRISTMAS_VALUES: Record<string, string> = {
   body1: 'As 2026 draws to a close, thank you for choosing SMIC360. Your trust and partnership have made this year meaningful.',
   body2: 'May this Christmas bring you joy, peace and beautiful moments with those who matter most. We look forward to achieving even greater things together in 2027.',
   closing: 'Merry Christmas and a Prosperous New Year!',
+};
+
+const CHRISTMAS_PORTFOLIO_FIELD_GROUPS: TemplateFieldGroup[] = [
+  { name: 'Hero', fields: [
+    { key: 'headline', label: 'Headline (use <br> for line breaks)', type: 'text', placeholder: 'BUILDING BUSINESSES.<br>TRANSFORMING ORGANIZATIONS.' },
+    { key: 'tagline', label: 'Seasonal Tagline', type: 'text', placeholder: 'Season’s Greetings from Christiana Akua Feyie Yeboaa Okyere' },
+  ]},
+  { name: 'Christmas Message', fields: [
+    { key: 'greeting', label: 'Greeting', type: 'text', placeholder: 'e.g. To our valued clients, partners and friends,' },
+    { key: 'body1', label: 'Paragraph One', type: 'textarea', placeholder: 'First paragraph...' },
+    { key: 'body2', label: 'Paragraph Two', type: 'textarea', placeholder: 'Second paragraph...' },
+    { key: 'closing', label: 'Closing Line', type: 'text', placeholder: 'e.g. Merry Christmas and a Prosperous New Year!' },
+  ]},
+  { name: 'Portfolio Profile', fields: [
+    { key: 'roleTitle', label: 'Executive Title', type: 'text', placeholder: 'Corporate Executive | Entrepreneur | Growth Strategist' },
+    { key: 'bio', label: 'Short Bio', type: 'textarea', placeholder: 'Short executive biography...' },
+    { key: 'stat1Value', label: 'Stat 1 Value', type: 'text', placeholder: 'e.g. 20+' },
+    { key: 'stat1Label', label: 'Stat 1 Label', type: 'text', placeholder: 'e.g. Years of Leadership' },
+    { key: 'stat2Value', label: 'Stat 2 Value', type: 'text', placeholder: 'e.g. 6' },
+    { key: 'stat2Label', label: 'Stat 2 Label', type: 'text', placeholder: 'e.g. Industries Served' },
+    { key: 'stat3Value', label: 'Stat 3 Value', type: 'text', placeholder: 'e.g. GHS 31M' },
+    { key: 'stat3Label', label: 'Stat 3 Label', type: 'text', placeholder: 'e.g. Cumulative Sales' },
+    { key: 'quote', label: 'Leadership Quote', type: 'textarea', placeholder: 'Growth does not happen by chance...' },
+    { key: 'cta', label: 'Button Text', type: 'text', placeholder: 'e.g. Explore My Portfolio' },
+  ]},
+];
+
+const CHRISTMAS_PORTFOLIO_VALUES: Record<string, string> = {
+  headline: 'BUILDING BUSINESSES.<br>TRANSFORMING ORGANIZATIONS.',
+  tagline: 'Season’s Greetings from Christiana Akua Feyie Yeboaa Okyere',
+  greeting: CHRISTMAS_VALUES.greeting,
+  body1: CHRISTMAS_VALUES.body1,
+  body2: CHRISTMAS_VALUES.body2,
+  closing: CHRISTMAS_VALUES.closing,
+  roleTitle: 'Corporate Executive | Entrepreneur | Growth Strategist',
+  bio: 'Christiana Akua Feyie Yeboaa Okyere is a Corporate Executive, Entrepreneur and Growth Strategist with more than 20 years of experience leading businesses, driving organisational transformation and creating sustainable growth across Africa.',
+  stat1Value: '20+',
+  stat1Label: 'Years of Leadership',
+  stat2Value: '6',
+  stat2Label: 'Industries Served',
+  stat3Value: 'GHS 31M',
+  stat3Label: 'Cumulative Sales',
+  quote: 'Growth does not happen by chance. It happens when vision, leadership, discipline, and execution come together.',
+  cta: 'Explore My Portfolio',
 };
 
 export const DEFAULT_TEMPLATES: EmailTemplate[] = [
@@ -149,6 +202,17 @@ export const DEFAULT_TEMPLATES: EmailTemplate[] = [
     previewBackground: XMAS_FESTIVE_BG,
     fieldGroups: CHRISTMAS_FIELD_GROUPS,
     values: { ...CHRISTMAS_VALUES },
+    html: '',
+  },
+
+  {
+    id: 'christmas-2026-portfolio',
+    title: 'Christmas 2026 — Christiana Okyere Portfolio',
+    category: 'Seasonal',
+    featured: true,
+    previewBackground: PORTFOLIO_PREVIEW_BG,
+    fieldGroups: CHRISTMAS_PORTFOLIO_FIELD_GROUPS,
+    values: { ...CHRISTMAS_PORTFOLIO_VALUES },
     html: '',
   },
 
@@ -1175,6 +1239,451 @@ function rChristmas2026(v: Record<string, string>, mode: 'platform' | 'gmail'): 
 </html>`;
 }
 
+function rChristmasPortfolio2026(v: Record<string, string>): string {
+  const roleTitle = v.roleTitle || 'Corporate Executive | Entrepreneur | Growth Strategist';
+  const cta = v.cta || 'Explore My Portfolio';
+
+  const stats = [
+    { value: v.stat1Value || '20+', label: v.stat1Label || 'Years of Leadership' },
+    { value: v.stat2Value || '6', label: v.stat2Label || 'Industries Served' },
+    { value: v.stat3Value || 'GHS 31M', label: v.stat3Label || 'Cumulative Sales' },
+  ];
+
+  const cases = [
+    {
+      tag: 'Scale-Up',
+      title: 'Salt Trading &amp; Distribution Business',
+      desc: 'Built and scaled a high-volume salt trading and distribution business from startup to GHS 31 million cumulative sales.',
+      stat: 'GHS 31M',
+      statLabel: 'Cumulative Sales',
+    },
+    {
+      tag: 'Turnaround',
+      title: 'Osabusquare Turnaround',
+      desc: 'Profitability restored within 12 months through strategic restructuring, operational reset and commercial repositioning.',
+      stat: '12 Mo',
+      statLabel: 'To Profitability',
+    },
+    {
+      tag: 'Development',
+      title: 'Phoenix Enclave Development',
+      desc: 'Led planning, delivery and commercial launch for a premium mixed-use development positioned for long-term value creation.',
+      stat: 'Premium',
+      statLabel: 'Long-Term Value',
+    },
+  ];
+
+  const statCols = stats.map(s => `
+              <td width="33%" valign="top" style="width:33.33%; padding:0 4px;">
+                <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse; background-color:#FFFFFF; border-top:2px solid #C8A14A;">
+                  <tr>
+                    <td align="center" bgcolor="#FFFFFF" style="padding:15px 6px 13px 6px; background-color:#FFFFFF;">
+                      <div class="stat-value" style="font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif; font-size:28px; line-height:30px; mso-line-height-rule:exactly; font-weight:700; color:#0B1F3A;">${s.value}</div>
+                      <div class="stat-label" style="padding-top:4px; font-family:Arial,Helvetica,sans-serif; font-size:8px; line-height:13px; mso-line-height-rule:exactly; letter-spacing:1.4px; text-transform:uppercase; font-weight:700; color:#7B6A45;">${s.label}</div>
+                    </td>
+                  </tr>
+                </table>
+              </td>`).join('');
+
+  const caseRows = cases.map(c => `
+              <tr>
+                <td style="padding:0 0 12px 0;">
+                  <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse; background-color:#FFFFFF; border:1px solid #E6DCC8;">
+                    <tr>
+                      <td class="stack" valign="middle" style="padding:20px 20px 20px 22px;">
+                        <p style="margin:0 0 6px 0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:9px; line-height:13px; mso-line-height-rule:exactly; letter-spacing:2.2px; text-transform:uppercase; font-weight:700; color:#9A7A31;">${c.tag}</p>
+                        <p class="mso-serif" style="margin:0 0 7px 0; padding:0; font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif; font-size:22px; line-height:27px; mso-line-height-rule:exactly; font-weight:600; color:#0B1F3A;">${c.title}</p>
+                        <p style="margin:0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:21px; mso-line-height-rule:exactly; color:#4A5360;">${c.desc}</p>
+                      </td>
+                      <td class="stack case-stat-cell" width="132" valign="middle" style="width:132px; padding:14px 16px 14px 0;">
+                        <table class="case-stat-table" role="presentation" width="116" border="0" cellpadding="0" cellspacing="0" align="center" style="width:116px; border-collapse:collapse; background-color:#0B1F3A;">
+                          <tr>
+                            <td align="center" bgcolor="#0B1F3A" style="padding:15px 6px 14px 6px; background-color:#0B1F3A; font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif; font-size:24px; line-height:26px; mso-line-height-rule:exactly; font-weight:700; color:#E0C27E;">
+                              ${c.stat}
+                              <div style="padding-top:4px; font-family:Arial,Helvetica,sans-serif; font-size:8px; line-height:12px; mso-line-height-rule:exactly; letter-spacing:1.2px; text-transform:uppercase; font-weight:700; color:#FFFFFF;">${c.statLabel}</div>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>`).join('');
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<title>A Christmas Message from Christiana Akua Feyie Yeboaa Okyere</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--
+  Christiana Akua Feyie Yeboaa Okyere — Executive Portfolio | Christmas 2026
+  A festive companion to the SMIC360 Christmas message, styled in the portfolio's
+  navy (#0B1F3A) and gold (#C8A14A) identity. All images are public HTTPS URLs.
+-->
+<style type="text/css">
+  html, body { margin:0 !important; padding:0 !important; width:100% !important; }
+  body, table, td, a { -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; }
+  table, td { mso-table-lspace:0pt !important; mso-table-rspace:0pt !important; }
+  table { border-spacing:0 !important; border-collapse:collapse !important; }
+  img { -ms-interpolation-mode:bicubic; border:0; height:auto; line-height:100%; outline:none; text-decoration:none; }
+  a[x-apple-data-detectors] { color:inherit !important; text-decoration:none !important; font-size:inherit !important; font-family:inherit !important; font-weight:inherit !important; line-height:inherit !important; }
+  .ExternalClass { width:100%; }
+  .ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font, .ExternalClass td, .ExternalClass div { line-height:100%; }
+  u + #body a { color:inherit; text-decoration:none; font-size:inherit; font-family:inherit; font-weight:inherit; line-height:inherit; }
+
+  @media screen and (max-width: 620px) {
+    .container { width:100% !important; max-width:100% !important; }
+    .fluid { width:100% !important; max-width:100% !important; height:auto !important; }
+    .stage-pad { padding:16px 8px !important; }
+    .px { padding-left:24px !important; padding-right:24px !important; }
+    .px-wide { padding-left:28px !important; padding-right:28px !important; }
+    .h1 { font-size:27px !important; line-height:34px !important; }
+    .h2 { font-size:26px !important; line-height:32px !important; }
+    .body-text { font-size:16px !important; line-height:27px !important; }
+    .closing { font-size:23px !important; line-height:30px !important; }
+    .stack { display:block !important; width:100% !important; max-width:100% !important; padding-left:0 !important; padding-right:0 !important; padding-bottom:14px !important; }
+    .portrait-cell { display:block !important; width:100% !important; text-align:center !important; padding-right:0 !important; padding-bottom:18px !important; }
+    .portrait-img { margin:0 auto !important; }
+    .credentials-edu { border-left:0 !important; padding-left:0 !important; padding-top:18px !important; border-top:1px solid #E6DCC8 !important; }
+    .case-stat-cell { padding-top:0 !important; }
+    .case-stat-table { width:100% !important; }
+    .stat-value { font-size:24px !important; line-height:26px !important; }
+    .stat-label { font-size:8px !important; letter-spacing:1px !important; }
+    .footer-links { font-size:11px !important; line-height:21px !important; }
+  }
+</style>
+</head>
+<body id="body" style="margin:0; padding:0; width:100%; background-color:#08172B; -webkit-font-smoothing:antialiased;">
+
+<!-- Preheader (hidden preview text) -->
+<div style="display:none; font-size:1px; line-height:1px; max-height:0; max-width:0; opacity:0; overflow:hidden; mso-hide:all; color:#08172B; font-family:Arial,Helvetica,sans-serif;">Season’s Greetings from Christiana Akua Feyie Yeboaa Okyere — celebrating a year of purpose, partnership and growth.&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;</div>
+
+<!-- Email canvas -->
+<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#08172B" style="width:100%; border-collapse:collapse; background-color:#08172B;">
+  <tr>
+    <td class="stage-pad" align="center" style="padding:28px 12px; background-color:#08172B;">
+
+      <!-- ============ NEWSLETTER CONTAINER (600px) ============ -->
+      <table role="presentation" class="container" width="600" border="0" cellpadding="0" cellspacing="0" align="center" style="width:600px; max-width:600px; background-color:#FFFFFF; border-collapse:collapse;">
+
+        <!-- ====================================================== -->
+        <!-- 1. FESTIVE MASTHEAD + HERO                             -->
+        <!-- ====================================================== -->
+        <tr>
+          <td bgcolor="#C8A14A" class="px" align="center" style="background-color:#C8A14A; padding:11px 24px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:15px; mso-line-height-rule:exactly; letter-spacing:2.6px; text-transform:uppercase; font-weight:700; color:#0B1F3A;">
+            Christmas 2026 &nbsp;&bull;&nbsp; Season’s Greetings
+          </td>
+        </tr>
+
+        <tr>
+          <td bgcolor="#0B1F3A" style="background-color:#0B1F3A; padding:0;">
+            <a href="${PORTFOLIO_URL}" target="_blank" style="display:block; text-decoration:none; border:0;">
+              <img class="fluid" src="${PORTFOLIO_HERO_IMG}" width="600" height="234" alt="Christiana Akua Feyie Yeboaa Okyere — Corporate Executive, Entrepreneur and Growth Strategist" style="display:block; width:100%; max-width:600px; height:auto; border:0; margin:0 auto; font-family:Georgia,'Times New Roman',serif; font-size:18px; color:#FFFFFF;">
+            </a>
+          </td>
+        </tr>
+
+        <tr>
+          <td bgcolor="#0B1F3A" class="px" align="center" style="background-color:#0B1F3A; padding:34px 52px 30px 52px;">
+            <p style="margin:0 0 12px 0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:15px; mso-line-height-rule:exactly; letter-spacing:3px; text-transform:uppercase; font-weight:700; color:#D8B56A;">
+              A Christmas Message
+            </p>
+            <h1 class="h1 mso-serif" style="margin:0 0 14px 0; padding:0; font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif; font-size:34px; line-height:40px; mso-line-height-rule:exactly; font-weight:600; letter-spacing:0.4px; color:#FFFFFF;">
+              ${v.headline || ''}
+            </h1>
+            <p class="mso-serif" style="margin:0; padding:0; font-family:Georgia,'Times New Roman',serif; font-size:17px; line-height:25px; mso-line-height-rule:exactly; font-style:italic; color:#E0C27E;">
+              ${v.tagline || ''}
+            </p>
+
+            <!-- Gold star ornament -->
+            <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="border-collapse:collapse; margin:22px auto 0 auto;">
+              <tr>
+                <td width="48" height="1" bgcolor="#6F5B2C" style="width:48px; height:1px; background-color:#6F5B2C; font-size:1px; line-height:1px;">&nbsp;</td>
+                <td width="14" style="width:14px; font-size:1px; line-height:1px;">&nbsp;</td>
+                <td align="center" style="font-family:Georgia,'Times New Roman',serif; font-size:14px; line-height:14px; mso-line-height-rule:exactly; color:#D8B56A;">&#10022;</td>
+                <td width="14" style="width:14px; font-size:1px; line-height:1px;">&nbsp;</td>
+                <td width="48" height="1" bgcolor="#6F5B2C" style="width:48px; height:1px; background-color:#6F5B2C; font-size:1px; line-height:1px;">&nbsp;</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Snowflake divider (same artwork family as the SMIC360 Christmas campaign) -->
+        <tr>
+          <td bgcolor="#0B1F3A" align="center" style="background-color:#0B1F3A; padding:0; font-size:1px; line-height:1px;">
+            <img class="fluid" src="${XMAS_ASSET}snowflake-divider.png" width="600" height="112" alt="" role="presentation" style="display:block; width:100%; max-width:600px; height:auto; border:0; margin:0 auto;">
+          </td>
+        </tr>
+
+        <!-- ====================================================== -->
+        <!-- 2. CHRISTMAS MESSAGE (same greeting as the campaign)   -->
+        <!-- ====================================================== -->
+        <tr>
+          <td bgcolor="#FBF8F1" class="px" align="center" style="background-color:#FBF8F1; padding:40px 56px 40px 56px;">
+
+            <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="border-collapse:collapse; margin:0 auto 20px auto;">
+              <tr>
+                <td width="44" height="1" bgcolor="#E2D2B0" style="width:44px; height:1px; background-color:#E2D2B0; font-size:1px; line-height:1px;">&nbsp;</td>
+                <td width="12" style="width:12px; font-size:1px; line-height:1px;">&nbsp;</td>
+                <td align="center" style="font-family:Georgia,'Times New Roman',serif; font-size:13px; line-height:13px; mso-line-height-rule:exactly; color:#C8A14A;">&#10022;</td>
+                <td width="12" style="width:12px; font-size:1px; line-height:1px;">&nbsp;</td>
+                <td width="44" height="1" bgcolor="#E2D2B0" style="width:44px; height:1px; background-color:#E2D2B0; font-size:1px; line-height:1px;">&nbsp;</td>
+              </tr>
+            </table>
+
+            <p style="margin:0 0 18px 0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:15px; line-height:24px; mso-line-height-rule:exactly; font-weight:700; letter-spacing:0.3px; color:#0B1F3A; text-align:left;">
+              ${v.greeting || ''}
+            </p>
+
+            <p class="body-text mso-serif" style="margin:0 0 16px 0; padding:0; font-family:Georgia,'Times New Roman',serif; font-size:17px; line-height:29px; mso-line-height-rule:exactly; color:#2F3742; text-align:left;">
+              ${v.body1 || ''}
+            </p>
+
+            <p class="body-text mso-serif" style="margin:0 0 26px 0; padding:0; font-family:Georgia,'Times New Roman',serif; font-size:17px; line-height:29px; mso-line-height-rule:exactly; color:#2F3742; text-align:left;">
+              ${v.body2 || ''}
+            </p>
+
+            <p class="closing mso-serif" style="margin:0 0 28px 0; padding:0; font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif; font-size:26px; line-height:32px; mso-line-height-rule:exactly; font-weight:600; font-style:italic; color:#0B1F3A; text-align:center;">
+              ${v.closing || ''}
+            </p>
+
+            <!-- Signature -->
+            <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="border-collapse:collapse; margin:0 auto;">
+              <tr>
+                <td align="center" style="padding:0 0 5px 0; font-family:Georgia,'Times New Roman',serif; font-size:16px; line-height:22px; mso-line-height-rule:exactly; font-style:italic; color:#6B5A36;">
+                  With warmest wishes,
+                </td>
+              </tr>
+              <tr>
+                <td align="center" style="padding:0; font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif; font-size:23px; line-height:28px; mso-line-height-rule:exactly; font-weight:600; color:#0B1F3A;">
+                  Christiana Akua Feyie Yeboaa Okyere
+                </td>
+              </tr>
+              <tr>
+                <td align="center" style="padding:5px 0 0 0; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:16px; mso-line-height-rule:exactly; letter-spacing:1.5px; text-transform:uppercase; font-weight:600; color:#9A7A31;">
+                  ${roleTitle}
+                </td>
+              </tr>
+            </table>
+
+          </td>
+        </tr>
+
+        <!-- ====================================================== -->
+        <!-- 3. PORTFOLIO SPOTLIGHT                                 -->
+        <!-- ====================================================== -->
+        <tr>
+          <td bgcolor="#F5F6F7" class="px" align="center" style="background-color:#F5F6F7; padding:42px 48px 40px 48px;">
+            <p style="margin:0 0 10px 0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:15px; mso-line-height-rule:exactly; letter-spacing:3px; text-transform:uppercase; font-weight:700; color:#9A7A31; text-align:center;">
+              Portfolio Spotlight
+            </p>
+            <h2 class="h2 mso-serif" style="margin:0 0 26px 0; padding:0; font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif; font-size:31px; line-height:37px; mso-line-height-rule:exactly; font-weight:600; color:#0B1F3A; text-align:center;">
+              A Legacy of <em style="font-style:italic; color:#A98536;">Growth &amp; Transformation</em>
+            </h2>
+
+            <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+              <tr>
+                <td class="portrait-cell" width="190" valign="top" style="width:190px; padding:0 26px 0 0;">
+                  <img class="portrait-img" src="${PORTFOLIO_PORTRAIT_IMG}" width="180" height="194" alt="Portrait of Christiana Akua Feyie Yeboaa Okyere" style="display:block; width:180px; max-width:100%; height:auto; border:1px solid #C8A14A; border-radius:8px; margin:0;">
+                </td>
+                <td class="stack" valign="top" style="padding:0;">
+                  <p class="mso-serif" style="margin:0 0 10px 0; padding:0; font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif; font-size:23px; line-height:28px; mso-line-height-rule:exactly; font-weight:600; color:#0B1F3A;">
+                    Executive. Entrepreneur.<br>Growth Strategist.
+                  </p>
+                  <p style="margin:0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:23px; mso-line-height-rule:exactly; color:#4A5360;">
+                    ${v.bio || ''}
+                  </p>
+                </td>
+              </tr>
+            </table>
+
+            <!-- At-a-glance stats -->
+            <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse; margin-top:26px;">
+              <tr>
+                ${statCols}
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- ====================================================== -->
+        <!-- 4. LEADERSHIP QUOTE                                    -->
+        <!-- ====================================================== -->
+        <tr>
+          <td bgcolor="#0B1F3A" class="px" align="center" style="background-color:#0B1F3A; padding:42px 56px 38px 56px; border-top:1px solid #C8A14A; border-bottom:1px solid #C8A14A;">
+            <p style="margin:0 0 6px 0; padding:0; font-family:Georgia,'Times New Roman',serif; font-size:56px; line-height:44px; mso-line-height-rule:exactly; color:#C8A14A;">&ldquo;</p>
+            <p class="mso-serif" style="margin:0 0 20px 0; padding:0; font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif; font-size:25px; line-height:34px; mso-line-height-rule:exactly; font-style:italic; font-weight:500; color:#FFFFFF; text-align:center;">
+              ${v.quote || ''}
+            </p>
+            <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="border-collapse:collapse; margin:0 auto;">
+              <tr>
+                <td width="42" height="1" bgcolor="#C8A14A" style="width:42px; height:1px; background-color:#C8A14A; font-size:1px; line-height:1px;">&nbsp;</td>
+              </tr>
+            </table>
+            <p style="margin:16px 0 0 0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:15px; mso-line-height-rule:exactly; letter-spacing:2.4px; text-transform:uppercase; font-weight:700; color:#D8B56A; text-align:center;">
+              Christiana Akua Feyie Yeboaa Okyere
+            </p>
+          </td>
+        </tr>
+
+        <!-- ====================================================== -->
+        <!-- 5. TRANSFORMATION PROJECTS                             -->
+        <!-- ====================================================== -->
+        <tr>
+          <td bgcolor="#FBF8F1" class="px" align="center" style="background-color:#FBF8F1; padding:42px 48px 36px 48px;">
+            <p style="margin:0 0 10px 0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:15px; mso-line-height-rule:exactly; letter-spacing:3px; text-transform:uppercase; font-weight:700; color:#9A7A31; text-align:center;">
+              Selected Transformation Projects
+            </p>
+            <h2 class="h2 mso-serif" style="margin:0 0 24px 0; padding:0; font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif; font-size:31px; line-height:37px; mso-line-height-rule:exactly; font-weight:600; color:#0B1F3A; text-align:center;">
+              Measurable Impact. <em style="font-style:italic; color:#A98536;">Sustainable Growth.</em>
+            </h2>
+
+            <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+              ${caseRows}
+            </table>
+          </td>
+        </tr>
+
+        <!-- ====================================================== -->
+        <!-- 6. EXPERTISE & EDUCATION                               -->
+        <!-- ====================================================== -->
+        <tr>
+          <td bgcolor="#FFFFFF" class="px" align="center" style="background-color:#FFFFFF; padding:34px 48px 36px 48px;">
+            <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+              <tr>
+                <td class="stack" width="54%" valign="top" style="width:54%; padding:0 22px 0 0;">
+                  <p style="margin:0 0 10px 0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:15px; mso-line-height-rule:exactly; letter-spacing:2.6px; text-transform:uppercase; font-weight:700; color:#9A7A31;">
+                    Areas of Expertise
+                  </p>
+                  <p style="margin:0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:23px; mso-line-height-rule:exactly; color:#4A5360;">
+                    Business Transformation &nbsp;<span style="color:#C8A14A;">&bull;</span>&nbsp; Growth Strategy &nbsp;<span style="color:#C8A14A;">&bull;</span>&nbsp; Operational Leadership &nbsp;<span style="color:#C8A14A;">&bull;</span>&nbsp; Governance &nbsp;<span style="color:#C8A14A;">&bull;</span>&nbsp; Entrepreneurship
+                  </p>
+                </td>
+                <td class="stack credentials-edu" width="46%" valign="top" style="width:46%; padding:0 0 0 22px; border-left:1px solid #E6DCC8;">
+                  <p style="margin:0 0 10px 0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:15px; mso-line-height-rule:exactly; letter-spacing:2.6px; text-transform:uppercase; font-weight:700; color:#9A7A31;">
+                    Education
+                  </p>
+                  <p style="margin:0 0 2px 0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:20px; mso-line-height-rule:exactly; font-weight:700; color:#0B1F3A;">
+                    Executive MBA
+                  </p>
+                  <p style="margin:0 0 10px 0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:19px; mso-line-height-rule:exactly; color:#4A5360;">
+                    Ghana Institute of Management and Public Administration (GIMPA)
+                  </p>
+                  <p style="margin:0 0 2px 0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:20px; mso-line-height-rule:exactly; font-weight:700; color:#0B1F3A;">
+                    Bachelor of Arts
+                  </p>
+                  <p style="margin:0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:19px; mso-line-height-rule:exactly; color:#4A5360;">
+                    Kwame Nkrumah University of Science and Technology (KNUST)
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- ====================================================== -->
+        <!-- 7. CALL TO ACTION                                      -->
+        <!-- ====================================================== -->
+        <tr>
+          <td bgcolor="#0B1F3A" class="px" align="center" style="background-color:#0B1F3A; padding:42px 52px 40px 52px;">
+            <p style="margin:0 0 10px 0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:15px; mso-line-height-rule:exactly; letter-spacing:3px; text-transform:uppercase; font-weight:700; color:#D8B56A; text-align:center;">
+              Let’s Connect
+            </p>
+            <h2 class="h2 mso-serif" style="margin:0 0 12px 0; padding:0; font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif; font-size:30px; line-height:36px; mso-line-height-rule:exactly; font-weight:600; color:#FFFFFF; text-align:center;">
+              Interested in board opportunities, speaking engagements or strategic collaborations?
+            </h2>
+            <p class="mso-serif" style="margin:0 0 26px 0; padding:0; font-family:Georgia,'Times New Roman',serif; font-size:15px; line-height:24px; mso-line-height-rule:exactly; font-style:italic; color:#C9D3DF; text-align:center;">
+              Christiana is available for board appointments, speaking engagements and strategic advisory opportunities.
+            </p>
+
+            <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="border-collapse:collapse; margin:0 auto;">
+              <tr>
+                <td align="center" bgcolor="#C8A14A" style="background-color:#C8A14A; border-radius:4px;">
+                  <a href="${PORTFOLIO_URL}" target="_blank" style="display:inline-block; padding:15px 34px; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:16px; mso-line-height-rule:exactly; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#0B1F3A; text-decoration:none;">${cta} &rarr;</a>
+                </td>
+              </tr>
+            </table>
+
+            <p style="margin:22px 0 0 0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:20px; mso-line-height-rule:exactly; color:#C9D3DF; text-align:center;">
+              <a href="mailto:christie@smic360.com" style="color:#FFFFFF; text-decoration:underline;">christie@smic360.com</a>
+              &nbsp;&nbsp;<span style="color:#C8A14A;">&bull;</span>&nbsp;&nbsp;
+              <a href="tel:+233244783099" style="color:#FFFFFF; text-decoration:underline;">+233 24 478 3099</a>
+              &nbsp;&nbsp;<span style="color:#C8A14A;">&bull;</span>&nbsp;&nbsp; Accra, Ghana
+            </p>
+          </td>
+        </tr>
+
+        <!-- ====================================================== -->
+        <!-- 8. FOOTER                                              -->
+        <!-- ====================================================== -->
+        <tr>
+          <td bgcolor="#08172B" class="px" align="center" style="background-color:#08172B; padding:36px 48px 32px 48px;">
+            <p style="margin:0 0 5px 0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:9px; line-height:14px; mso-line-height-rule:exactly; letter-spacing:2.6px; text-transform:uppercase; font-weight:700; color:#C8A14A; text-align:center;">
+              From the Portfolio of
+            </p>
+            <p class="mso-serif" style="margin:0 0 3px 0; padding:0; font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif; font-size:24px; line-height:29px; mso-line-height-rule:exactly; font-weight:600; color:#FFFFFF; text-align:center;">
+              Christiana Akua Feyie Yeboaa Okyere
+            </p>
+            <p style="margin:0 0 16px 0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:16px; mso-line-height-rule:exactly; letter-spacing:1.4px; text-transform:uppercase; color:#9FB0C4; text-align:center;">
+              ${roleTitle}
+            </p>
+
+            <!-- Social links -->
+            <p class="footer-links" style="margin:0 0 14px 0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:21px; mso-line-height-rule:exactly; color:#C9D3DF; text-align:center;">
+              <a href="https://www.linkedin.com/in/christiana-okyere-1a264a17/" target="_blank" style="color:#FFFFFF; text-decoration:none; font-weight:600;">LinkedIn</a>
+              &nbsp;<span style="color:#C8A14A;">&bull;</span>&nbsp;
+              <a href="https://www.instagram.com/akuafeyie/" target="_blank" style="color:#FFFFFF; text-decoration:none; font-weight:600;">Instagram</a>
+              &nbsp;<span style="color:#C8A14A;">&bull;</span>&nbsp;
+              <a href="https://www.tiktok.com/@akuafeyie" target="_blank" style="color:#FFFFFF; text-decoration:none; font-weight:600;">TikTok</a>
+              &nbsp;<span style="color:#C8A14A;">&bull;</span>&nbsp;
+              <a href="https://www.youtube.com/channel/UCSrVtpDBnNV9fQA4bRcS_8g" target="_blank" style="color:#FFFFFF; text-decoration:none; font-weight:600;">YouTube</a>
+              &nbsp;<span style="color:#C8A14A;">&bull;</span>&nbsp;
+              <a href="https://web.facebook.com/akuafeyieofficial" target="_blank" style="color:#FFFFFF; text-decoration:none; font-weight:600;">Facebook</a>
+            </p>
+
+            <p style="margin:0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:18px; mso-line-height-rule:exactly; text-align:center;">
+              <a href="${PORTFOLIO_URL}" target="_blank" style="color:#D8B56A; text-decoration:none; letter-spacing:0.6px;">christie-porfolio.vercel.app</a>
+            </p>
+
+            <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse; margin:22px 0 0 0;">
+              <tr>
+                <td height="1" bgcolor="#1E3552" style="height:1px; background-color:#1E3552; font-size:1px; line-height:1px; mso-line-height-rule:exactly;">&nbsp;</td>
+              </tr>
+            </table>
+
+            <p style="margin:18px 0 7px 0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:18px; mso-line-height-rule:exactly; color:#8FA2B8; text-align:center;">
+              You are receiving this email because you are a valued client, partner or contact of Christiana Akua Feyie Yeboaa Okyere.
+            </p>
+            <p style="margin:0 0 10px 0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:18px; mso-line-height-rule:exactly; color:#8FA2B8; text-align:center;">
+              &copy; 2026 Christiana Akua Feyie Yeboaa Okyere. All rights reserved.
+            </p>
+            <p style="margin:0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:18px; mso-line-height-rule:exactly; color:#C9D3DF; text-align:center;">
+              <a href="mailto:christie@smic360.com?subject=Update%20my%20email%20preferences" style="color:#FFFFFF; text-decoration:underline;">Update your preferences</a>
+              &nbsp;&nbsp;<span style="color:#C8A14A;">&bull;</span>&nbsp;&nbsp;
+              <a href="mailto:christie@smic360.com?subject=Unsubscribe" style="color:#FFFFFF; text-decoration:underline;">Unsubscribe</a>
+            </p>
+          </td>
+        </tr>
+
+      </table>
+      <!-- /NEWSLETTER CONTAINER -->
+
+    </td>
+  </tr>
+</table>
+<!-- /Email canvas -->
+
+</body>
+</html>`;
+}
+
 DEFAULT_TEMPLATES.forEach(t => {
   t.html = generateHtml(t);
 });
@@ -1185,6 +1694,7 @@ export function generateHtml(template: EmailTemplate): string {
   switch (template.id) {
     case 'christmas-2026-platform': raw = rChristmas2026(v, 'platform'); break;
     case 'christmas-2026-gmail': raw = rChristmas2026(v, 'gmail'); break;
+    case 'christmas-2026-portfolio': raw = rChristmasPortfolio2026(v); break;
     case 'welcome': raw = rWelcome(v); break;
     case 'invoice': raw = rInvoice(v); break;
     case 'company-profile': raw = rCompanyProfile(v); break;
