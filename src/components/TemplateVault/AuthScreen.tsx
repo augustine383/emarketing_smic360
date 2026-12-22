@@ -65,14 +65,14 @@ export function AuthScreen({ onLogin }: AuthScreenProps) {
         </div>
       )}
 
-      <Card className="relative z-10 w-full max-w-md border border-slate-700/30 bg-[#161b22]/90 backdrop-blur-xl overflow-hidden">
+      <Card className="relative z-10 w-full max-w-md border-2 border-slate-600/70 bg-[#161b22]/95 backdrop-blur-xl overflow-hidden shadow-2xl shadow-black/50">
         {/* Top glow line */}
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent" />
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-400/80 to-transparent" />
 
         <CardHeader className="text-center space-y-4 pt-10 pb-6">
           <div className="relative mx-auto w-24 h-24">
             <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500 to-emerald-500 rounded-xl opacity-20 blur-md" />
-            <div className="relative w-full h-full bg-[#0d1117] rounded-xl border border-cyan-500/20 flex items-center justify-center overflow-hidden">
+            <div className="relative w-full h-full bg-[#0d1117] rounded-xl border border-cyan-400/50 flex items-center justify-center overflow-hidden">
               {logoImage ? (
                 <Image
                   src={logoImage.imageUrl}
@@ -82,15 +82,15 @@ export function AuthScreen({ onLogin }: AuthScreenProps) {
                   className="object-contain"
                 />
               ) : (
-                <Lock className="w-8 h-8 text-cyan-400" />
+                <Lock className="w-8 h-8 text-cyan-300" />
               )}
             </div>
           </div>
           <div className="space-y-2">
             <CardTitle className="text-2xl font-bold tracking-tight text-white">
-              SMIC360 <span className="text-cyan-400">Vault</span>
+              SMIC360 <span className="text-cyan-300">Vault</span>
             </CardTitle>
-            <CardDescription className="text-slate-400 font-mono text-xs uppercase tracking-widest">
+            <CardDescription className="text-slate-200 text-sm font-semibold uppercase tracking-widest">
               Authorized Access Only
             </CardDescription>
           </div>
@@ -98,22 +98,22 @@ export function AuthScreen({ onLogin }: AuthScreenProps) {
 
         <CardContent className="space-y-6 pb-12">
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-3">
+            <div className="space-y-4">
               <div className="relative">
-                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-300" />
                 <Input
                   type="text"
                   placeholder="Username"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  className="pl-10 bg-[#0d1117] border border-slate-700/50 text-white font-mono focus-visible:ring-1 focus-visible:ring-cyan-500/50 focus-visible:border-cyan-500/50"
+                  className="pl-11 h-12 text-base bg-[#0d1117] border border-slate-500/80 text-white placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-cyan-400/60 focus-visible:border-cyan-400"
                   autoFocus
                   aria-label="Username"
                   autoComplete="username"
                 />
               </div>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-300" />
                 <Input
                   type="password"
                   placeholder="7-Digit PIN"
@@ -123,17 +123,17 @@ export function AuthScreen({ onLogin }: AuthScreenProps) {
                     const val = e.target.value.replace(/\D/g, '');
                     if (val.length <= 7) setPin(val);
                   }}
-                  className="pl-10 bg-[#0d1117] border border-slate-700/50 text-white font-mono tracking-[0.3em] focus-visible:ring-1 focus-visible:ring-cyan-500/50 focus-visible:border-cyan-500/50"
+                  className="pl-11 h-12 text-base bg-[#0d1117] border border-slate-500/80 text-white placeholder:text-slate-400 tracking-[0.3em] focus-visible:ring-2 focus-visible:ring-cyan-400/60 focus-visible:border-cyan-400"
                   aria-label="7-digit PIN"
                 />
               </div>
             </div>
 
             {error && (
-              <Alert variant="destructive" className="bg-red-500/5 border-red-500/20 animate-in fade-in zoom-in duration-300">
+              <Alert variant="destructive" className="bg-red-500/10 border border-red-400/50 animate-in fade-in zoom-in duration-300">
                 <AlertCircle className="h-4 w-4" />
-                <AlertTitle className="text-xs font-bold">ACCESS DENIED</AlertTitle>
-                <AlertDescription className="text-xs font-mono">
+                <AlertTitle className="text-sm font-bold text-red-200">ACCESS DENIED</AlertTitle>
+                <AlertDescription className="text-sm text-red-100/90">
                   Invalid credentials. Access is restricted to SMIC360 personnel.
                 </AlertDescription>
               </Alert>
@@ -141,15 +141,15 @@ export function AuthScreen({ onLogin }: AuthScreenProps) {
 
             <Button
               type="submit"
-              className="w-full h-11 text-sm font-bold bg-gradient-to-r from-cyan-500 to-emerald-500 text-black hover:from-cyan-400 hover:to-emerald-400 shadow-lg shadow-cyan-500/20 transition-all active:scale-[0.98]"
+              className="w-full h-12 text-base font-bold bg-gradient-to-r from-cyan-400 to-emerald-400 text-black hover:from-cyan-400 hover:to-emerald-400 shadow-lg shadow-cyan-500/20 transition-all active:scale-[0.98]"
               disabled={pin.length < 7 || !username || isSubmitting}
             >
               {isSubmitting ? "Verifying..." : "Unlock Vault"}
             </Button>
           </form>
 
-          <div className="flex items-center justify-center gap-2 text-[10px] text-slate-600 font-mono uppercase tracking-widest">
-            <ShieldCheck className="w-3.5 h-3.5" />
+          <div className="flex items-center justify-center gap-2 text-xs text-slate-300 font-semibold uppercase tracking-widest">
+            <ShieldCheck className="w-4 h-4 text-emerald-300" />
             <span>Secure Enterprise Encryption</span>
           </div>
         </CardContent>

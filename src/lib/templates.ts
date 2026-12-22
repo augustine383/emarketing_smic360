@@ -18,6 +18,10 @@ export interface EmailTemplate {
   fieldGroups: TemplateFieldGroup[];
   values: Record<string, string>;
   html: string;
+  /** Featured templates are highlighted on their card and sorted to the front. */
+  featured?: boolean;
+  /** Optional background image (public URL) for this template's dashboard preview frame. */
+  previewBackground?: string;
 }
 
 const LOGO_URL = "https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777107241/cropped-SMIC-01-180x180_pffxe7.jpg";
@@ -83,11 +87,70 @@ function goldBar(text: string) {
 
 // ─── TEMPLATES ───────────────────────────────────────────────────────────────
 
+// ─── CHRISTMAS 2026 CAMPAIGN ─────────────────────────────────────────────────
+
+const XMAS_HOSTED_PAGE = "https://smic360-christmas-email-assets-znp51c-preview.freebuff.site/";
+const XMAS_ASSET = `${XMAS_HOSTED_PAGE}assets/`;
+// Festive portrait-pattern backdrop used only on the Gmail-ready variant so it is
+// visually distinct from the email-platform variant (in the grid and in the email canvas).
+const XMAS_FESTIVE_BG = "https://res.cloudinary.com/dwsl2ktt2/image/upload/w_640,q_75,f_jpg/v1797824025/Festive_Portrait_Christmas_Pattern_et862n.png";
+
+const CHRISTMAS_FIELD_GROUPS: TemplateFieldGroup[] = [
+  { name: 'Hero', fields: [
+    { key: 'headline', label: 'Headline', type: 'text', placeholder: 'CELEBRATING A YEAR<br>OF GREAT PARTNERSHIPS' },
+    { key: 'offer', label: 'Offer Plate', type: 'text', placeholder: 'e.g. 20% OFF' },
+    { key: 'tagline', label: 'Italic Tagline', type: 'text', placeholder: 'e.g. Thank you for being part of our 2026' },
+  ]},
+  { name: 'Christmas Message', fields: [
+    { key: 'greeting', label: 'Greeting', type: 'text', placeholder: 'e.g. To our valued clients, partners and friends,' },
+    { key: 'body1', label: 'Paragraph One', type: 'textarea', placeholder: 'First paragraph...' },
+    { key: 'body2', label: 'Paragraph Two', type: 'textarea', placeholder: 'Second paragraph...' },
+    { key: 'closing', label: 'Closing Line', type: 'text', placeholder: 'e.g. Merry Christmas and a Prosperous New Year!' },
+  ]},
+];
+
+const CHRISTMAS_VALUES: Record<string, string> = {
+  headline: 'CELEBRATING A YEAR<br>OF GREAT PARTNERSHIPS',
+  offer: '20% OFF',
+  tagline: 'Thank you for being part of our 2026',
+  greeting: 'To our valued clients, partners and friends,',
+  body1: 'As 2026 draws to a close, thank you for choosing SMIC360. Your trust and partnership have made this year meaningful.',
+  body2: 'May this Christmas bring you joy, peace and beautiful moments with those who matter most. We look forward to achieving even greater things together in 2027.',
+  closing: 'Merry Christmas and a Prosperous New Year!',
+};
+
 export const DEFAULT_TEMPLATES: EmailTemplate[] = [
 
   // ═══════════════════════════════════════════════════════════════════════════
   // GENERAL
   // ═══════════════════════════════════════════════════════════════════════════
+
+  // ─── SEASONAL CAMPAIGNS ──────────────────────────────────────────────────
+  // Christmas 2026 is shipped in two variants:
+  //   • platform — for Mailchimp / email platforms (merge tags: ARCHIVE, UPDATE_PROFILE, UNSUB)
+  //   • gmail    — Gmail-ready copy (hosted "view in browser" link, mailto preferences / unsubscribe)
+  // Both load artwork from the public HTTPS asset host so previews are complete inside the vault.
+
+  {
+    id: 'christmas-2026-platform',
+    title: 'Christmas 2026 — Email Platform',
+    category: 'Seasonal',
+    featured: true,
+    fieldGroups: CHRISTMAS_FIELD_GROUPS,
+    values: { ...CHRISTMAS_VALUES },
+    html: '',
+  },
+
+  {
+    id: 'christmas-2026-gmail',
+    title: 'Christmas 2026 — Gmail Ready',
+    category: 'Seasonal',
+    featured: true,
+    previewBackground: XMAS_FESTIVE_BG,
+    fieldGroups: CHRISTMAS_FIELD_GROUPS,
+    values: { ...CHRISTMAS_VALUES },
+    html: '',
+  },
 
   {
     id: 'welcome',
@@ -759,6 +822,359 @@ const CTA_BG = "https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778495883/sd
 
 // ─── GENERATE HTML ───────────────────────────────────────────────────────────
 
+function rChristmas2026(v: Record<string, string>, mode: 'platform' | 'gmail'): string {
+  const isGmail = mode === 'gmail';
+  const archiveHref = isGmail ? XMAS_HOSTED_PAGE : '*|ARCHIVE|*';
+  const prefsHref = isGmail ? 'mailto:info@smic360.com?subject=Update%20my%20email%20preferences' : '*|UPDATE_PROFILE|*';
+  const unsubHref = isGmail ? 'mailto:info@smic360.com?subject=Unsubscribe' : '*|UNSUB|*';
+  const reason = isGmail
+    ? 'You are receiving this email because you are a valued client, partner or contact of SMIC360. To stop receiving these emails, reply with "Unsubscribe" or use the link below.'
+    : 'You are receiving this email because you are a valued client, partner or contact of SMIC360.';
+  const offer = v.offer || '20% OFF';
+
+  // The Gmail-ready variant sits on the festive portrait-pattern backdrop (tiled around the
+  // 600px newsletter) so it is immediately distinguishable from the email-platform variant.
+  const stageBg = isGmail
+    ? `background-color:#FBF3E4; background-image:url('${XMAS_FESTIVE_BG}'); background-repeat:repeat; background-position:center top; background-size:560px auto;`
+    : 'background-color:#F2F2F2;';
+  const bodyStyle = `margin:0; padding:0; width:100%; ${stageBg} -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%;`;
+  const canvasAttrs = isGmail ? ` bgcolor="#FBF3E4" background="${XMAS_FESTIVE_BG}"` : ' bgcolor="#F2F2F2"';
+  const stageTd = isGmail
+    ? ' class="stage" align="center" style="padding:34px 16px;"'
+    : ' align="center" bgcolor="#F2F2F2" style="padding:0; background-color:#F2F2F2;"';
+
+  return `<!DOCTYPE html>
+<html lang="en" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<title>A Christmas Gift from SMIC360 | Enjoy ${offer}!</title>
+<!--
+  SMIC360 | Christmas 2026 Email Newsletter — ${isGmail ? 'GMAIL-READY / HOSTED COPY' : 'EMAIL PLATFORM COPY (Mailchimp merge tags)'}
+  All artwork is served from public HTTPS URLs by the SMIC360 asset host, so the email
+  previews completely inside the SMIC360 Vault.
+-->
+<!--[if mso]>
+<noscript>
+<xml>
+<o:OfficeDocumentSettings>
+<o:AllowPNG/>
+<o:PixelsPerInch>96</o:PixelsPerInch>
+</o:OfficeDocumentSettings>
+</xml>
+</noscript>
+<style>
+  table, td, div, h1, p, a { font-family: Arial, Helvetica, sans-serif; }
+  .mso-serif { font-family: Georgia, 'Times New Roman', serif !important; }
+</style>
+<![endif]-->
+<style type="text/css">
+  /* Client resets */
+  html, body { margin: 0 !important; padding: 0 !important; width: 100% !important; }
+  body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+  table, td { mso-table-lspace: 0pt !important; mso-table-rspace: 0pt !important; }
+  table { border-spacing: 0 !important; border-collapse: collapse !important; }
+  img { -ms-interpolation-mode: bicubic; border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }
+  a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; font-size: inherit !important; font-family: inherit !important; font-weight: inherit !important; line-height: inherit !important; }
+  .ExternalClass { width: 100%; }
+  .ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font, .ExternalClass td, .ExternalClass div { line-height: 100%; }
+  /* Gmail/Apple link colours for the footer */
+  u + #body a { color: inherit; text-decoration: none; font-size: inherit; font-family: inherit; font-weight: inherit; line-height: inherit; }
+
+  /* Mobile layout */
+  @media screen and (max-width: 620px) {
+    .container { width: 100% !important; max-width: 100% !important; }
+    .fluid { width: 100% !important; max-width: 100% !important; height: auto !important; }
+    .px { padding-left: 22px !important; padding-right: 22px !important; }
+    .h1 { font-size: 21px !important; line-height: 29px !important; letter-spacing: 1px !important; }
+    .promo { font-size: 26px !important; line-height: 30px !important; letter-spacing: 2px !important; padding-left: 22px !important; padding-right: 22px !important; }
+    .h2 { font-size: 19px !important; line-height: 28px !important; }
+    .body-text { font-size: 16px !important; line-height: 26px !important; }
+    .closing { font-size: 18px !important; line-height: 27px !important; }
+    .logo { width: 205px !important; height: auto !important; }
+    .social-icon { width: 30px !important; height: 30px !important; }
+    .footer-text { font-size: 11px !important; line-height: 18px !important; }
+    .contact-line { font-size: 13px !important; line-height: 22px !important; }
+    .stage { padding: 20px 0 !important; }
+  }
+</style>
+</head>
+<body id="body" style="${bodyStyle}">
+
+<!-- Preheader (hidden preview text) -->
+<div style="display:none; font-size:1px; line-height:1px; max-height:0; max-width:0; opacity:0; overflow:hidden; mso-hide:all; color:#F2F2F2; font-family:Arial,sans-serif;">Celebrating our partnerships. Wishing you a Merry Christmas and a prosperous New Year.&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;</div>
+
+<!-- Email canvas -->
+<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0"${canvasAttrs} style="${stageBg} width:100%; border-collapse:collapse;">
+  <tr>
+    <td${stageTd}>
+
+      <!-- ============ NEWSLETTER CONTAINER (600px) ============ -->
+      <table role="presentation" class="container" width="600" border="0" cellpadding="0" cellspacing="0" align="center" style="width:600px; max-width:600px; background-color:#FFFFFF; border-collapse:collapse;">
+
+        <!-- ====================================================== -->
+        <!-- 1. CHRISTMAS HERO                                      -->
+        <!-- ====================================================== -->
+        <tr>
+          <td bgcolor="#08A9DF" align="center" style="background-color:#08A9DF; padding:0;">
+
+            <!-- View in browser -->
+            <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+              <tr>
+                <td align="center" style="padding:16px 20px 8px 20px; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:16px; mso-line-height-rule:exactly; letter-spacing:0.6px; color:#FFFFFF;">
+                  <a href="${archiveHref}" target="_blank" style="color:#FFFFFF; text-decoration:underline; font-family:Arial,Helvetica,sans-serif; font-size:11px; letter-spacing:0.6px;">View this email in your browser</a>
+                </td>
+              </tr>
+            </table>
+
+            <!-- Animated hero artwork: hanging glass ornament, falling snow, glowing lights -->
+            <img class="fluid" src="${XMAS_ASSET}christmas-animation.gif" width="600" height="680" alt="Glass Christmas ornament with the SMIC360 logo and a golden ${offer} ribbon, hanging from an evergreen branch with warm glowing lights, falling snow and a city skyline" style="display:block; width:100%; max-width:600px; height:auto; border:0; margin:0 auto; background-color:#08A9DF; font-family:Arial,Helvetica,sans-serif; font-size:15px; line-height:22px; color:#FFFFFF;">
+
+            <!-- Headline block -->
+            <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+              <tr>
+                <td class="px" align="center" style="padding:26px 42px 0 42px;">
+                  <h1 class="h1" style="margin:0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:27px; line-height:35px; mso-line-height-rule:exactly; font-weight:bold; letter-spacing:1.6px; color:#FFFFFF; text-transform:uppercase;">
+                    ${v.headline || ''}
+                  </h1>
+                </td>
+              </tr>
+              <tr>
+                <td align="center" style="padding:20px 20px 0 20px;">
+                  <!-- Promotional plate -->
+                  <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="border-collapse:collapse;">
+                    <tr>
+                      <td class="promo" bgcolor="#E8BD62" align="center" style="background-color:#E8BD62; border-top:2px solid #FBE9BE; border-left:2px solid #FBE9BE; border-right:2px solid #B98A3A; border-bottom:2px solid #B98A3A; padding:9px 28px 10px 28px; font-family:Arial,Helvetica,sans-serif; font-size:31px; line-height:32px; mso-line-height-rule:exactly; font-weight:bold; letter-spacing:3px; color:#092D4B; white-space:nowrap;">
+                        ${offer}
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td class="px" align="center" style="padding:24px 42px 6px 42px;">
+                  <p class="h2 mso-serif" style="margin:0; padding:0; font-family:Georgia,'Times New Roman',serif; font-size:23px; line-height:32px; mso-line-height-rule:exactly; font-style:italic; font-weight:bold; color:#FFFFFF;">
+                    ${v.tagline || ''}
+                  </p>
+                </td>
+              </tr>
+              <tr>
+                <td align="center" style="padding:18px 0 0 0; font-size:1px; line-height:1px;">
+                  <img class="fluid" src="${XMAS_ASSET}snowflake-divider.png" width="600" height="112" alt="" role="presentation" style="display:block; width:100%; max-width:600px; height:auto; border:0; margin:0 auto;">
+                </td>
+              </tr>
+            </table>
+
+          </td>
+        </tr>
+
+        <!-- ====================================================== -->
+        <!-- 2. CHRISTMAS MESSAGE                                   -->
+        <!-- ====================================================== -->
+        <tr>
+          <td bgcolor="#FFFFFF" class="px" align="center" style="background-color:#FFFFFF; padding:30px 58px 34px 58px;">
+
+            <!-- Small winter ornament accent -->
+            <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="border-collapse:collapse;">
+              <tr>
+                <td align="center" style="padding:0 0 16px 0;">
+                  <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="border-collapse:collapse;">
+                    <tr>
+                      <td width="46" height="1" bgcolor="#D9E6EE" style="width:46px; height:1px; background-color:#D9E6EE; font-size:1px; line-height:1px;">&nbsp;</td>
+                      <td width="10" style="width:10px; font-size:1px; line-height:1px;">&nbsp;</td>
+                      <td style="font-family:Arial,Helvetica,sans-serif; font-size:20px; line-height:20px; mso-line-height-rule:exactly; color:#D9A84A;">&bull;</td>
+                      <td width="10" style="width:10px; font-size:1px; line-height:1px;">&nbsp;</td>
+                      <td width="46" height="1" bgcolor="#D9E6EE" style="width:46px; height:1px; background-color:#D9E6EE; font-size:1px; line-height:1px;">&nbsp;</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+
+            <p style="margin:0 0 16px 0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:15px; line-height:24px; mso-line-height-rule:exactly; font-weight:bold; letter-spacing:0.5px; color:#092D4B;">
+              ${v.greeting || ''}
+            </p>
+
+            <p class="body-text mso-serif" style="margin:0 0 16px 0; padding:0; font-family:Georgia,'Times New Roman',serif; font-size:17px; line-height:29px; mso-line-height-rule:exactly; color:#292929;">
+              ${v.body1 || ''}
+            </p>
+
+            <p class="body-text mso-serif" style="margin:0 0 24px 0; padding:0; font-family:Georgia,'Times New Roman',serif; font-size:17px; line-height:29px; mso-line-height-rule:exactly; color:#292929;">
+              ${v.body2 || ''}
+            </p>
+
+            <p class="closing mso-serif" style="margin:0; padding:0; font-family:Georgia,'Times New Roman',serif; font-size:21px; line-height:31px; mso-line-height-rule:exactly; font-weight:bold; font-style:italic; color:#E92342;">
+              ${v.closing || ''}
+            </p>
+
+          </td>
+        </tr>
+
+        <!-- ====================================================== -->
+        <!-- 3. FOOTER                                              -->
+        <!-- ====================================================== -->
+        <tr>
+          <td bgcolor="#092D4B" align="center" style="background-color:#092D4B; padding:0;">
+
+            <!-- Snowflake divider on navy -->
+            <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+              <tr>
+                <td align="center" style="padding:0; font-size:1px; line-height:1px;">
+                  <img class="fluid" src="${XMAS_ASSET}snowflake-divider.png" width="600" height="112" alt="" role="presentation" style="display:block; width:100%; max-width:600px; height:auto; border:0; margin:0 auto;">
+                </td>
+              </tr>
+            </table>
+
+            <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" class="px" style="border-collapse:collapse;">
+              <tr>
+                <td class="px" align="center" style="padding:2px 44px 0 44px;">
+
+                  <p style="margin:0 0 14px 0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:16px; mso-line-height-rule:exactly; letter-spacing:2.4px; color:#E8BD62; text-transform:uppercase;">
+                    From all of us at
+                  </p>
+
+                  <!-- Official SMIC360 logo -->
+                  <a href="https://smic360.com/" target="_blank" style="text-decoration:none; border:0;">
+                    <img class="logo" src="${XMAS_ASSET}smic360-logo.png" width="252" height="74" alt="SMIC360 Limited" style="display:block; width:252px; max-width:100%; height:auto; margin:0 auto; border:0; font-family:Arial,Helvetica,sans-serif; font-size:20px; font-weight:bold; color:#FFFFFF; letter-spacing:2px;">
+                  </a>
+
+                  <p class="mso-serif" style="margin:16px 0 0 0; padding:0; font-family:Georgia,'Times New Roman',serif; font-size:16px; line-height:24px; mso-line-height-rule:exactly; font-style:italic; color:#FFFFFF;">
+                    Building Foundations. Branding Futures.
+                  </p>
+
+                </td>
+              </tr>
+
+              <!-- thin divider -->
+              <tr>
+                <td align="center" style="padding:24px 60px 0 60px;">
+                  <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                    <tr>
+                      <td height="1" bgcolor="#2A5576" style="height:1px; background-color:#2A5576; font-size:1px; line-height:1px; mso-line-height-rule:exactly;">&nbsp;</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+
+              <!-- Services -->
+              <tr>
+                <td class="px" align="center" style="padding:22px 44px 0 44px;">
+                  <p style="margin:0 0 8px 0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:16px; mso-line-height-rule:exactly; letter-spacing:2px; font-weight:bold; color:#E8BD62; text-transform:uppercase;">
+                    Our Services
+                  </p>
+                  <p class="contact-line" style="margin:0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:24px; mso-line-height-rule:exactly; color:#FFFFFF;">
+                    Advertising &amp; Marketing&nbsp;&nbsp;<span style="color:#E8BD62;">&bull;</span>&nbsp;&nbsp;Real Estate&nbsp;&nbsp;<span style="color:#E8BD62;">&bull;</span>&nbsp;&nbsp;Procurement &amp; Supply
+                  </p>
+                </td>
+              </tr>
+
+              <!-- Contact -->
+              <tr>
+                <td class="px" align="center" style="padding:20px 44px 0 44px;">
+                  <p style="margin:0 0 8px 0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:16px; mso-line-height-rule:exactly; letter-spacing:2px; font-weight:bold; color:#E8BD62; text-transform:uppercase;">
+                    Contact
+                  </p>
+                  <p class="contact-line" style="margin:0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:24px; mso-line-height-rule:exactly; color:#FFFFFF;">
+                    <a href="https://smic360.com/" target="_blank" style="color:#FFFFFF; text-decoration:underline;">smic360.com</a>
+                    &nbsp;&nbsp;<span style="color:#E8BD62;">&bull;</span>&nbsp;&nbsp;
+                    <a href="mailto:info@smic360.com" style="color:#FFFFFF; text-decoration:underline;">info@smic360.com</a>
+                  </p>
+                  <p class="contact-line" style="margin:0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:24px; mso-line-height-rule:exactly; color:#FFFFFF;">
+                    <a href="tel:+233203361155" style="color:#FFFFFF; text-decoration:underline;">+233 20 336 1155</a>
+                    &nbsp;&nbsp;<span style="color:#E8BD62;">&bull;</span>&nbsp;&nbsp;
+                    <a href="tel:+233302925478" style="color:#FFFFFF; text-decoration:underline;">+233 30 292 5478</a>
+                  </p>
+                  <p class="footer-text" style="margin:8px 0 0 0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:19px; mso-line-height-rule:exactly; color:#9FB9CE;">
+                    1st Floor, Verostina House, Opp. DSTV Office,<br>Community 18, Off Spintex Road, Accra, Ghana
+                  </p>
+                </td>
+              </tr>
+
+              <!-- Social media icons -->
+              <tr>
+                <td align="center" style="padding:24px 20px 0 20px;">
+                  <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="border-collapse:collapse;">
+                    <tr>
+                      <td align="center" valign="middle" style="padding:0 7px;">
+                        <a href="https://web.facebook.com/smic360limited" target="_blank" title="SMIC360 on Facebook">
+                          <img class="social-icon" src="${XMAS_ASSET}social-facebook.png" width="34" height="34" alt="Facebook" style="display:block; width:34px; height:34px; border:0;">
+                        </a>
+                      </td>
+                      <td align="center" valign="middle" style="padding:0 7px;">
+                        <a href="https://www.instagram.com/explore/locations/1015916517/smic360-limited/" target="_blank" title="SMIC360 on Instagram">
+                          <img class="social-icon" src="${XMAS_ASSET}social-instagram.png" width="34" height="34" alt="Instagram" style="display:block; width:34px; height:34px; border:0;">
+                        </a>
+                      </td>
+                      <td align="center" valign="middle" style="padding:0 7px;">
+                        <a href="https://www.linkedin.com/company/smic360-limited/" target="_blank" title="SMIC360 on LinkedIn">
+                          <img class="social-icon" src="${XMAS_ASSET}social-linkedin.png" width="34" height="34" alt="LinkedIn" style="display:block; width:34px; height:34px; border:0;">
+                        </a>
+                      </td>
+                      <td align="center" valign="middle" style="padding:0 7px;">
+                        <a href="https://www.youtube.com/watch?v=56ZbiZGh0SM" target="_blank" title="SMIC360 on YouTube">
+                          <img class="social-icon" src="${XMAS_ASSET}social-youtube.png" width="34" height="34" alt="YouTube" style="display:block; width:34px; height:34px; border:0;">
+                        </a>
+                      </td>
+                      <td align="center" valign="middle" style="padding:0 7px;">
+                        <a href="https://www.tiktok.com/@smic360" target="_blank" title="SMIC360 on TikTok">
+                          <img class="social-icon" src="${XMAS_ASSET}social-tiktok.png" width="34" height="34" alt="TikTok" style="display:block; width:34px; height:34px; border:0;">
+                        </a>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+
+              <!-- thin divider -->
+              <tr>
+                <td align="center" style="padding:26px 60px 0 60px;">
+                  <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                    <tr>
+                      <td height="1" bgcolor="#2A5576" style="height:1px; background-color:#2A5576; font-size:1px; line-height:1px; mso-line-height-rule:exactly;">&nbsp;</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+
+              <!-- Copyright / preferences -->
+              <tr>
+                <td class="px" align="center" style="padding:20px 44px 32px 44px;">
+                  <p style="margin:0 0 8px 0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:19px; mso-line-height-rule:exactly; color:#DCE8F1;">
+                    &copy; 2026 SMIC360. All rights reserved.
+                  </p>
+                  <p class="footer-text" style="margin:0 0 12px 0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:18px; mso-line-height-rule:exactly; color:#9FB9CE;">
+                    ${reason}
+                  </p>
+                  <p style="margin:0; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:19px; mso-line-height-rule:exactly; color:#DCE8F1;">
+                    <a href="${prefsHref}" target="_blank" style="color:#FFFFFF; text-decoration:underline;">Update your preferences</a>
+                    &nbsp;&nbsp;<span style="color:#E8BD62;">&bull;</span>&nbsp;&nbsp;
+                    <a href="${unsubHref}" target="_blank" style="color:#FFFFFF; text-decoration:underline;">Unsubscribe</a>
+                  </p>
+                </td>
+              </tr>
+
+            </table>
+
+          </td>
+        </tr>
+
+      </table>
+      <!-- /NEWSLETTER CONTAINER -->
+
+    </td>
+  </tr>
+</table>
+<!-- /Email canvas -->
+
+</body>
+</html>`;
+}
+
 DEFAULT_TEMPLATES.forEach(t => {
   t.html = generateHtml(t);
 });
@@ -767,6 +1183,8 @@ export function generateHtml(template: EmailTemplate): string {
   const v = template.values;
   let raw: string;
   switch (template.id) {
+    case 'christmas-2026-platform': raw = rChristmas2026(v, 'platform'); break;
+    case 'christmas-2026-gmail': raw = rChristmas2026(v, 'gmail'); break;
     case 'welcome': raw = rWelcome(v); break;
     case 'invoice': raw = rInvoice(v); break;
     case 'company-profile': raw = rCompanyProfile(v); break;

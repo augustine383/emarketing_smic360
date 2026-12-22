@@ -54,26 +54,26 @@ export function UserManagement() {
 
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <Card className="bg-[#161b22] border border-slate-700/30 overflow-hidden">
+      <Card className="bg-[#161b22] border-2 border-slate-600/60 overflow-hidden">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-sm font-semibold text-white">
-            <UserPlus className="w-4 h-4 text-cyan-400" />
+          <CardTitle className="flex items-center gap-2 text-lg font-bold text-white">
+            <UserPlus className="w-5 h-5 text-cyan-300" />
             Provision New Account
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
             <div className="space-y-2">
-              <Label className="text-[9px] font-mono uppercase tracking-widest text-slate-500">Username</Label>
+              <Label className="text-xs font-semibold uppercase tracking-widest text-slate-200">Username</Label>
               <Input
                 value={newUsername}
                 onChange={(e) => setNewUsername(e.target.value)}
                 placeholder="ID Name"
-                className="bg-[#0d1117] border border-slate-700/50 text-white font-mono h-9"
+                className="bg-[#0d1117] border border-slate-500/80 text-white placeholder:text-slate-400 h-10 text-sm"
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-[9px] font-mono uppercase tracking-widest text-slate-500">7-Digit PIN</Label>
+              <Label className="text-xs font-semibold uppercase tracking-widest text-slate-200">7-Digit PIN</Label>
               <Input
                 type="password"
                 maxLength={7}
@@ -83,58 +83,58 @@ export function UserManagement() {
                   if (val.length <= 7) setNewPin(val);
                 }}
                 placeholder="·······"
-                className="bg-[#0d1117] border border-slate-700/50 text-white font-mono h-9 tracking-[0.3em]"
+                className="bg-[#0d1117] border border-slate-500/80 text-white placeholder:text-slate-400 h-10 text-sm tracking-[0.3em]"
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-[9px] font-mono uppercase tracking-widest text-slate-500">Role Clearance</Label>
+              <Label className="text-xs font-semibold uppercase tracking-widest text-slate-200">Role Clearance</Label>
               <Select value={newRole} onValueChange={(val: UserRole) => setNewRole(val)}>
-                <SelectTrigger className="bg-[#0d1117] border border-slate-700/50 text-white font-mono h-9">
+                <SelectTrigger className="bg-[#0d1117] border border-slate-500/80 text-white placeholder:text-slate-400 h-10 text-sm">
                   <SelectValue placeholder="Select role" />
                 </SelectTrigger>
-                <SelectContent className="bg-[#161b22] border border-slate-700/50">
-                  <SelectItem value="Admin" className="font-mono text-xs">Admin</SelectItem>
-                  <SelectItem value="Manager" className="font-mono text-xs">Manager</SelectItem>
-                  <SelectItem value="Officer" className="font-mono text-xs">Officer</SelectItem>
+                <SelectContent className="bg-[#161b22] border border-slate-600/70">
+                  <SelectItem value="Admin" className="text-sm">Admin</SelectItem>
+                  <SelectItem value="Manager" className="text-sm">Manager</SelectItem>
+                  <SelectItem value="Officer" className="text-sm">Officer</SelectItem>
                 </SelectContent>
               </Select>
             </div>
-            <Button onClick={handleAddUser} className="bg-gradient-to-r from-cyan-500 to-emerald-500 text-black font-bold text-xs h-9 hover:from-cyan-400 hover:to-emerald-400 shadow-lg shadow-cyan-500/20">
+            <Button onClick={handleAddUser} className="bg-gradient-to-r from-cyan-400 to-emerald-400 text-black font-bold text-sm h-10 hover:from-cyan-300 hover:to-emerald-300 shadow-lg shadow-cyan-500/20">
               Create Account
             </Button>
           </div>
         </CardContent>
       </Card>
 
-      <Card className="bg-[#161b22] border border-slate-700/30 overflow-hidden">
+      <Card className="bg-[#161b22] border-2 border-slate-600/60 overflow-hidden">
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
-              <TableRow className="border-slate-700/30 hover:bg-transparent">
-                <TableHead className="text-[9px] font-mono uppercase tracking-widest text-slate-500">Personnel</TableHead>
-                <TableHead className="text-[9px] font-mono uppercase tracking-widest text-slate-500">Role</TableHead>
-                <TableHead className="text-[9px] font-mono uppercase tracking-widest text-slate-500">Security PIN</TableHead>
-                <TableHead className="text-[9px] font-mono uppercase tracking-widest text-slate-500 text-right">Actions</TableHead>
+              <TableRow className="border-slate-600/60 hover:bg-transparent">
+                <TableHead className="text-xs font-semibold uppercase tracking-widest text-slate-200">Personnel</TableHead>
+                <TableHead className="text-xs font-semibold uppercase tracking-widest text-slate-200">Role</TableHead>
+                <TableHead className="text-xs font-semibold uppercase tracking-widest text-slate-200">Security PIN</TableHead>
+                <TableHead className="text-xs font-semibold uppercase tracking-widest text-slate-200 text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {users.map((user) => (
-                <TableRow key={user.id} className="border-slate-700/20 hover:bg-white/[0.02] transition-colors">
-                  <TableCell className="font-medium text-white font-mono text-sm flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center">
-                      <UserCircle className="w-4 h-4 text-cyan-400" />
+                <TableRow key={user.id} className="border-slate-700/50 hover:bg-white/[0.04] transition-colors">
+                  <TableCell className="font-semibold text-white text-sm flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-full bg-cyan-400/15 border border-cyan-400/40 flex items-center justify-center">
+                      <UserCircle className="w-5 h-5 text-cyan-300" />
                     </div>
                     {user.username}
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">
-                      <Shield className={`w-3 h-3 ${user.role === 'Admin' ? 'text-amber-400' : user.role === 'Manager' ? 'text-cyan-400' : 'text-slate-500'}`} />
-                      <span className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-300">{user.role}</span>
+                      <Shield className={`w-4 h-4 ${user.role === 'Admin' ? 'text-amber-300' : user.role === 'Manager' ? 'text-cyan-300' : 'text-slate-300'}`} />
+                      <span className="text-sm font-semibold uppercase tracking-wider text-slate-100">{user.role}</span>
                     </div>
                   </TableCell>
-                  <TableCell className="font-mono text-slate-500 tracking-widest text-sm">
+                  <TableCell className="text-slate-300 tracking-widest text-sm">
                     <div className="flex items-center gap-2">
-                      <Key className="w-3 h-3" />
+                      <Key className="w-4 h-4 text-slate-400" />
                       •••••••
                     </div>
                   </TableCell>
@@ -143,9 +143,9 @@ export function UserManagement() {
                       <Button
                         variant="ghost" size="icon"
                         onClick={() => handleDeleteUser(user.id, user.username)}
-                        className="hover:bg-red-400/10 hover:text-red-400 transition-colors h-7 w-7"
+                        className="text-slate-300 hover:bg-red-400/15 hover:text-red-300 transition-colors h-9 w-9"
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        <Trash2 className="h-4 w-4" />
                       </Button>
                     )}
                   </TableCell>
