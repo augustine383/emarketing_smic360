@@ -1,4 +1,19 @@
 
+import {
+  YEAR_END_BG_TREE,
+  YEAR_END_BG_MOONLIGHT,
+  YEAR_END_BG_SNOW,
+  YEAR_END_SMIC360_FIELD_GROUPS,
+  YEAR_END_SMIC360_VALUES,
+  YEAR_END_MOONLIGHT_FIELD_GROUPS,
+  YEAR_END_MOONLIGHT_VALUES,
+  YEAR_END_PERSONAL_FIELD_GROUPS,
+  YEAR_END_PERSONAL_VALUES,
+  rYearEndSmic360,
+  rYearEndMoonlight,
+  rYearEndPersonal,
+} from './year-end-templates';
+
 export interface TemplateField {
   key: string;
   label: string;
@@ -213,6 +228,46 @@ export const DEFAULT_TEMPLATES: EmailTemplate[] = [
     previewBackground: PORTFOLIO_PREVIEW_BG,
     fieldGroups: CHRISTMAS_PORTFOLIO_FIELD_GROUPS,
     values: { ...CHRISTMAS_PORTFOLIO_VALUES },
+    html: '',
+  },
+
+  // ─── YEAR-END GRATITUDE SUITE (2026 → 2027) ──────────────────────────────
+  // Three send-ready 600px table-based emails from christiana-year-end-emails:
+  // SMIC360 Limited (charcoal + signal yellow), Moonlight Shipping (midnight +
+  // gold) and Christiana's personal brand (cream + ink + gold). Banner/portrait
+  // artwork is served from this repo's public/ folder via jsDelivr; the festive
+  // backgrounds are hosted on Cloudinary. Copy is editable field-by-field.
+
+  {
+    id: 'year-end-2026-smic360',
+    title: 'Year-End 2026 — SMIC360 Limited',
+    category: 'Seasonal',
+    featured: true,
+    previewBackground: YEAR_END_BG_TREE,
+    fieldGroups: YEAR_END_SMIC360_FIELD_GROUPS,
+    values: { ...YEAR_END_SMIC360_VALUES },
+    html: '',
+  },
+
+  {
+    id: 'year-end-2026-moonlight',
+    title: 'Year-End 2026 — Moonlight Shipping',
+    category: 'Seasonal',
+    featured: true,
+    previewBackground: YEAR_END_BG_MOONLIGHT,
+    fieldGroups: YEAR_END_MOONLIGHT_FIELD_GROUPS,
+    values: { ...YEAR_END_MOONLIGHT_VALUES },
+    html: '',
+  },
+
+  {
+    id: 'year-end-2026-personal',
+    title: 'Year-End 2026 — Christiana (Personal)',
+    category: 'Seasonal',
+    featured: true,
+    previewBackground: YEAR_END_BG_SNOW,
+    fieldGroups: YEAR_END_PERSONAL_FIELD_GROUPS,
+    values: { ...YEAR_END_PERSONAL_VALUES },
     html: '',
   },
 
@@ -1695,6 +1750,9 @@ export function generateHtml(template: EmailTemplate): string {
     case 'christmas-2026-platform': raw = rChristmas2026(v, 'platform'); break;
     case 'christmas-2026-gmail': raw = rChristmas2026(v, 'gmail'); break;
     case 'christmas-2026-portfolio': raw = rChristmasPortfolio2026(v); break;
+    case 'year-end-2026-smic360': raw = rYearEndSmic360(v); break;
+    case 'year-end-2026-moonlight': raw = rYearEndMoonlight(v); break;
+    case 'year-end-2026-personal': raw = rYearEndPersonal(v); break;
     case 'welcome': raw = rWelcome(v); break;
     case 'invoice': raw = rInvoice(v); break;
     case 'company-profile': raw = rCompanyProfile(v); break;
@@ -1716,6 +1774,8 @@ export function generateHtml(template: EmailTemplate): string {
     case 'password-reset': raw = rPasswordReset(v); break;
     default: raw = rGeneric(v);
   }
+  // The Year-End Gratitude suite ships complete branded footers of its own.
+  if (template.id.startsWith('year-end-2026-')) return raw;
   return injectSeal(raw);
 }
 
